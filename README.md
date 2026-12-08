@@ -1,22 +1,74 @@
+![MarketGhost banner with a ghost-shaped market pulse between perpetual futures and prediction markets](assets/branding/banner.png)
+
 # MarketGhost
 
 **Cross-Market Opportunity Intelligence**
 
 *Find the next market that might react.*
 
-Markets don't move in isolation. Your intelligence shouldn't either.
+**Detect. Connect. Investigate.**
 
-A surprise move in one market can matter to several others. Perpetual futures and prediction markets expose different parts of that picture, and switching between venue dashboards makes it hard to tell what moved, what is connected, and what evidence was available at the time. MarketGhost watches a bounded set of markets, detects unusual moves in either direction, and surfaces related instruments with the evidence needed to investigate.
+![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square)
+![React 19](https://img.shields.io/badge/React-19-087EA4?style=flat-square)
+![TypeScript 5.8](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square)
+![Solana integration](https://img.shields.io/badge/Solana-integration-6E48C7?style=flat-square)
+![184 public tests](https://img.shields.io/badge/Public%20tests-184-16805E?style=flat-square)
 
-## What you can do
+Solana Perps and Prediction Markets Hackathon
 
-- **Live Radar** groups findings by originating anomaly. Open a linked alert to inspect the trigger, comparison observation, related-market evidence, settlement context, and data gaps as of the alert time.
-- **Markets** shows the market catalog, venue listings, relationship rationale, settlement rules, and the latest available observations. Phoenix trade-candle history is available for intervals the local service has collected.
-- **Replay** steps through what was available at each point on a separate clock. Play, pause, step forward, or rewind to see when observations and alerts appear. The public release includes a fictional two-frame SOL walkthrough.
+[Product demo](#product-demo) · [Solana integration](#solana-integration) · [Quick start](#install-and-run-the-offline-demo) · [Architecture](#architecture) · [Roadmap](#roadmap)
 
-The same deterministic engine supports both directions. Unusual upward or downward perpetual returns can surface linked prediction markets. A qualifying rise or fall in a prediction market’s YES midpoint can surface a linked perpetual. The observed direction belongs to the trigger market. Any subsequent move in a linked market is a separate observation.
+## Why MarketGhost?
+
+Perpetual futures show how an asset is trading. Prediction markets price specific outcomes under their own settlement rules. When a move starts on one venue, a trader may have to switch dashboards to find the related instrument, check how the markets are connected, and see whether the available quotes are fresh and liquid enough to investigate.
+
+MarketGhost brings that workflow into a read-only cross-market intelligence terminal. It monitors a bounded set of markets and turns unusual moves into leads for trader-led investigation.
+
+- **Detect in both directions.** An unusual perpetual return can surface linked prediction markets. A qualifying change in a prediction market’s YES midpoint can surface a linked perpetual. Either trigger can move up or down.
+- **Explain the link.** Each alert includes the relationship rationale and any eligible settlement rules. The direction describes the originating market. Any later move in the related market is a separate observation.
+- **Inspect the evidence and liquidity.** Review the trigger, comparison observation, trade volume, book spread and depth, quote freshness, and any gaps recorded at the alert time.
+- **Replay point in time.** Step through when observations and alerts became available on a separate replay clock.
+
+## Product demo
+
+The final YouTube pitch is being revised. The [offline demo](#install-and-run-the-offline-demo) is available now.
+
+### Product screenshots
+
+All three workspaces below show **synthetic demonstration data**. Prices, observations, rules, and alerts are fictional.
+
+#### Radar
+
+Radar groups findings by originating anomaly. Follow the example from the SOL perpetual to a related prediction bracket and inspect the evidence and uncertainty.
+
+![Synthetic Radar showing a SOL perpetual anomaly, its linked prediction bracket, and supporting evidence](assets/screenshots/radar.png)
+
+#### Markets
+
+Browse venue listings, settlement rules, relationship rationale, and the latest available observations. In live mode, Phoenix trade-candle history covers the intervals the local service has collected.
+
+![Synthetic Markets showing a SOL perpetual, its trade candle, and the related prediction bracket](assets/screenshots/markets.png)
+
+#### Replay
+
+Play, pause, step forward, or rewind the public two-frame SOL walkthrough. The replay clock controls when each observation and alert appears.
+
+![Synthetic Replay showing the SOL walkthrough timeline, released observations, and the linked alert](assets/screenshots/replay.png)
+
+## Solana integration
+
+**Phoenix perpetuals** provide the Solana-side market data. **Jupiter Prediction Markets** supplies event discovery, listing identities, and verified settlement metadata. MarketGhost maps Jupiter listings to canonical YES outcomes and uses **Polymarket** for the timestamped live YES order books that drive prediction-market detection. **Binance SOL/USDT spot** provides separate price context for bracket selection and is the settlement reference specified by the supported SOL bracket rules.
+
+| Provider | Live role and quality checks |
+| --- | --- |
+| Phoenix | Finalized trade candles, order book, and optional marks. The detector checks for a contiguous warm-up window, verified quote volume, and finalized bars. Feed health tracks book freshness and gaps. |
+| Jupiter Prediction Markets | Event discovery, listing identity, and settlement-rule validation. The app checks the supported settlement rule and maps the listing to the canonical YES outcome. Jupiter may supply additional book context in supported live profiles. |
+| Polymarket | Timestamped YES books. The app checks sequencing and baseline continuity, then applies freshness, spread, and depth gates to both midpoint observations. |
+| Binance | SOL/USDT spot context and bracket reference. The app tracks the spot book’s units and receipt time separately from Phoenix perpetual observations. |
 
 ### How markets are connected
+
+The data model supports four relationship classifications.
 
 | Relationship | What it means |
 | --- | --- |
@@ -25,18 +77,9 @@ The same deterministic engine supports both directions. Unusual upward or downwa
 | Partial rule | An instrument relates to one criterion in a multi-condition resolution rule. |
 | Thematic | Markets share an event or theme. This gives context without establishing a directional or causal link. |
 
-Relationships are configured or derived from verified settlement metadata. Each link carries a rationale and version. The engine uses relationships and rules eligible at the assessment clock.
+The shipped live profiles use three of these classifications. The default profile links Phoenix SOL perpetual to eligible SOL prediction brackets through **underlying exposure**. The optional multi-asset pilot adds a reviewed **thematic** link. The expanded profile adds further reviewed **thematic** and **partial rule** links. The Binance reference in a SOL bracket is part of its settlement rule, and the Phoenix-to-bracket link is classified as underlying exposure.
 
-## Why Solana
-
-Phoenix supplies the Solana-side perpetual feed. Jupiter Prediction supplies the event discovery, listing identities, and settlement metadata that connect those markets to prediction outcomes. Together they let a trader start from a move in the SOL perpetual or a change in a SOL outcome and inspect the other side in one workflow. Polymarket supplies the timestamped YES order book for linked outcomes. Binance SOL/USDT spot anchors SOL bracket selection and provides separate reference context.
-
-| Provider | Role and quality checks |
-| --- | --- |
-| Phoenix | Finalized trade candles, order book, and optional marks. The detector checks for a contiguous warm-up window, verified quote volume, and finalized bars. Feed health tracks book freshness and gaps. |
-| Jupiter Prediction | Event discovery, listing identity, and settlement-rule validation. The app checks the supported settlement rule and maps the listing to the canonical YES outcome. Jupiter may supply additional book context in supported live profiles. |
-| Polymarket | Timestamped live YES books. The app checks sequencing and baseline continuity, then applies freshness, spread, and depth gates to both midpoint observations. |
-| Binance | SOL/USDT spot context and bracket reference. The app tracks the spot book’s units and receipt time separately from Phoenix perpetual observations. |
+Relationships are configured or derived from verified settlement metadata. Each link carries a rationale and version. Active relationships depend on the enabled profile, runtime verification, and contract expiry. The engine uses relationships and rules eligible at the assessment clock.
 
 ## Architecture
 
@@ -78,7 +121,7 @@ The default perpetual rule requires an absolute return Z-score of at least 4 and
 
 ## Install and run the offline demo
 
-You need CPython 3.13 with `venv`, GNU Make, and Node.js 20 with npm. The initial installs download pinned packages. The demo and tests run offline after installation.
+You need CPython 3.13 with `venv`, GNU Make, and Node.js 20 with npm. The initial installs download pinned packages. The demo uses shipped synthetic fixtures without provider connections. The demo and tests run offline after installation.
 
 From the repository root, install the backend, run its tests, and start the synthetic API.
 
@@ -137,25 +180,26 @@ npm run build
 
 The backend contract tests compare FastAPI output with the committed OpenAPI and synthetic response examples. `make contract` regenerates both files. The production frontend build writes to `frontend/dist/`. With the fixture API running, run `npm run preview` from `frontend/` and open <http://127.0.0.1:4173> to check the built app locally.
 
-This public snapshot passes **115 backend tests** and **69 frontend tests**.
+This public snapshot passes **184 tests** across the backend (**115**) and frontend (**69**).
 
 ## Data provenance and current limitations
 
 - The shipped observations, prices, rules, and alerts in the demo are fictional. The fixture and test data illustrate API behavior and replay timing. The repository includes adapter source and operational identifiers for live queries, and ships zero provider-derived market observation datasets.
-- Historical replay support can load optional normalized local bundles after validating their integrity. Historical probability samples have a separate basis and unknown execution quality. Simulated watchlists are labelled hypothetical. The public snapshot does not establish permission to display or redistribute provider data.
+- Historical replay support can load optional normalized local bundles after validating their integrity. The public release omits those bundles. Replay uses declared historical availability, and historical probability samples have a separate basis and unknown execution quality. Simulated watchlists are hypothetical and lack prospective validation. Permission to display or redistribute provider data must be established separately.
 - Live availability depends on provider continuity, market state, data freshness, and a sufficient baseline. A fresh book can still fail detector quality gates. An empty Radar can be expected during warm-up or quiet markets.
 - Live history is currently limited to collected Phoenix final candles. Quote and mark history is held in memory only as needed for the live view and detection. The service is read-only at the venues. Alerts are investigative leads, with no order execution or inference of causation or profitability.
 
 ## Roadmap
 
+The long-term vision is a unified intelligence workspace where traders can monitor markets, research opportunities, and review their decisions. These are future plans.
+
+- Integrate Hyperliquid and expand perpetual and prediction market coverage with better data-quality reporting.
+- Add real-time news and narrative intelligence, plus smart money and on-chain wallet monitoring.
+- Build a local AI-powered market research assistant, personalized alerts and watchlists, and trading journal integration.
+- Add cross-market backtesting and signal evaluation with separately measured follow-through outcomes and controls.
+- Improve liquidity and execution feasibility analysis.
 - Persist prediction observations and full rule and relationship revision history.
-- Expand monitored contracts with better coverage and data-quality reporting.
-- Add separately measured follow-through outcomes and controls for evaluating alerts after the fact.
-- Publish additional replay cases if the required distribution permissions are established.
-
-## Screenshots and demonstration video
-
-Add approved screenshots of Radar, Markets, and Replay and the final demonstration video here.
+- Publish additional replay cases once distribution permissions are established.
 
 ## Third-party credits
 
