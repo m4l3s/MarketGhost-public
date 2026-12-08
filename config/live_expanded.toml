@@ -1,0 +1,39 @@
+phoenix_symbols = ["SOL", "BTC", "NVDA"]
+
+# Additional reviewed listings. The original Satoshi slot is loaded from live_pilot.toml.
+
+[[curated]]
+event_id = "POLY-85299"
+listing_id = "POLY-691340"
+slug = "ai-bubble-burst-by"
+condition = "0x857398c4502bc725fef7efb3cd503a30d3e18e486ab8173fdf505a76cf83b168"
+yes_token = "95143949049440805515065120245245136072200903084986833252741074455111459269340"
+outcome_title = "December 31, 2026"
+asset = "AI"
+phoenix_symbol = "NVDA"
+cutoff = 2027-01-01T04:59:00Z
+reviewed_at = 2026-12-07T00:30:17Z
+rule_sha256 = "6f76729e702ee296a985f7b5806c9f6e603d42384d93d9d2291bf64c3fc4a9a5"
+settlement_venue = "Official company and exchange information with credible reporting"
+settlement_instrument = "Three qualifying AI industry downturn conditions within 90 days"
+relevance = "partial_rule"
+rationale = "The regular-session NVIDIA equity close is one of six conditions in the contract. Phoenix NVDA perpetual prices supply market context, while the verified equity close and two other qualifying conditions are needed on that resolution path."
+
+[[curated]]
+event_id = "POLY-770450"
+listing_id = "POLY-3215008"
+slug = "fed-decision-in-december-20260729232808632"
+condition = "0x8a4196617dcb703e49d9bb36d3847bf6a75fd364dbd19f8d408ac944bf1a03d8"
+yes_token = "111662129652828266889360374468657435151479595863413519836161861837506140152890"
+outcome_title = "25 bps increase"
+asset = "USD"
+phoenix_symbol = "BTC"
+cutoff = 2026-12-09T19:00:00Z
+reviewed_at = 2026-12-07T00:30:17Z
+listing_close_at = 2026-12-09T23:59:00Z
+settlement_at = 2026-12-09T19:00:00Z
+rule_sha256 = "13fa9259433effd27543dbf4cb888ac8fe2bdabd270f746cf95e1f4dfbf09af0"
+settlement_venue = "Federal Reserve FOMC statement"
+settlement_instrument = "Change in the upper bound of the federal funds target range"
+relevance = "thematic"
+rationale = "The December rate decision is macro context for Phoenix BTC perpetual. The contract uses the Federal Reserve announcement and has no BTC settlement reference or implied BTC direction."

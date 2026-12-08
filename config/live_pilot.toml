@@ -1,0 +1,18 @@
+phoenix_symbols = ["SOL", "BTC"]
+
+# Reviewed allowlist. Jupiter and Polymarket must corroborate these identifiers at runtime.
+[[curated]]
+event_id = "POLY-153719"
+listing_id = "POLY-1144471"
+slug = "will-satoshi-move-any-bitcoin-in-2026"
+condition = "0x3b0107a80edd066fe987784d7ab5963c177888433efbec10689951c17320606c"
+yes_token = "112007327373263623178671509828927834172092799802464528122988153704237637965568"
+asset = "BTC"
+phoenix_symbol = "BTC"
+cutoff = 2027-01-01T04:59:00Z
+reviewed_at = 2026-12-06T23:26:10Z
+rule_sha256 = "a33cdd5b874a444ce5990c10f0645a643f65dfdfbbc40e7060d65c982e4ce17b"
+settlement_venue = "Arkham Intel Explorer (credible-source consensus if permanently unavailable)"
+settlement_instrument = "Arkham-labelled Satoshi Nakamoto wallets"
+relevance = "thematic"
+rationale = "Phoenix BTC perpetual movements provide thematic market context for this contract. Price alone cannot establish Satoshi ownership, a qualifying wallet transfer, causation, or contract resolution."

@@ -1,0 +1,521 @@
+{
+  "mode": "synthetic_fixture",
+  "as_of": "2026-12-06T12:01:00Z",
+  "sources": [
+    {
+      "source": "phoenix",
+      "status": "healthy",
+      "last_source_at": "2026-12-06T12:01:00Z",
+      "last_received_at": "2026-12-06T12:01:00Z",
+      "detail": "Synthetic fixture."
+    },
+    {
+      "source": "jupiter",
+      "status": "healthy",
+      "last_source_at": "2026-12-06T12:01:00Z",
+      "last_received_at": "2026-12-06T12:01:00Z",
+      "detail": "Synthetic fixture."
+    },
+    {
+      "source": "polymarket",
+      "status": "healthy",
+      "last_source_at": "2026-12-06T12:01:00Z",
+      "last_received_at": "2026-12-06T12:01:00Z",
+      "detail": "Synthetic fixture."
+    },
+    {
+      "source": "binance",
+      "status": "degraded",
+      "last_source_at": null,
+      "last_received_at": null,
+      "detail": "Synthetic example of unavailable settlement context."
+    }
+  ],
+  "markets": [
+    {
+      "id": "example:phoenix-sol",
+      "name": "Synthetic SOL perpetual",
+      "kind": "perpetual",
+      "asset": "SOL",
+      "status": "open",
+      "expires_at": null,
+      "listings": [
+        {
+          "source": "phoenix",
+          "instrument_id": "SOL",
+          "yes_token_id": null,
+          "url": "https://www.phoenix.trade/markets/SOL"
+        }
+      ],
+      "rules": null
+    },
+    {
+      "id": "example:sol-60-70",
+      "name": "Synthetic SOL 60–70 YES",
+      "kind": "prediction",
+      "asset": "SOL",
+      "status": "open",
+      "expires_at": "2026-12-09T17:00:00Z",
+      "listings": [
+        {
+          "source": "jupiter",
+          "instrument_id": "example-market",
+          "yes_token_id": null,
+          "url": "https://jup.ag/prediction/POLY-1496066"
+        },
+        {
+          "source": "polymarket",
+          "instrument_id": "example-condition",
+          "yes_token_id": "example-yes",
+          "url": "https://polymarket.com/event/solana-price-on-december-9-2026"
+        }
+      ],
+      "rules": {
+        "version_id": "example:rule-1",
+        "known_at": "2026-12-05T12:00:00Z",
+        "effective_from": "2026-12-05T12:00:00Z",
+        "effective_until": "2026-12-09T17:00:00Z",
+        "text": "Synthetic bracket. YES when the Binance SOL/USDT one-minute close at noon ET falls in [60,70).",
+        "source_url": null,
+        "settlement_venue": "Binance spot",
+        "settlement_instrument": "SOLUSDT",
+        "settlement_at": "2026-12-09T17:00:00Z",
+        "lower_inclusive": 60.0,
+        "upper_exclusive": 70.0,
+        "boundary_unit": "usdt_per_base"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "version_id": "example:edge-v1",
+      "known_at": "2026-12-05T12:00:00Z",
+      "effective_from": "2026-12-05T12:00:00Z",
+      "effective_until": "2026-12-09T17:00:00Z",
+      "id": "example:sol-range",
+      "market_a": "example:phoenix-sol",
+      "market_b": "example:sol-60-70",
+      "relevance": "underlying_exposure",
+      "rationale": "Both reference SOL. The contract settles on Binance spot."
+    }
+  ],
+  "latest": [
+    {
+      "id": "example:quote",
+      "market_id": "example:sol-60-70",
+      "source": "polymarket",
+      "source_at": "2026-12-06T12:00:55Z",
+      "source_sequence": null,
+      "source_slot": null,
+      "ingested_at": "2026-12-06T12:00:55Z",
+      "availability": "actual_receipt",
+      "available_at": "2026-12-06T12:00:55Z",
+      "quality": "fresh",
+      "assessed_at": "2026-12-06T12:00:55Z",
+      "quality_reason": null,
+      "payload": {
+        "kind": "orderbook_quote",
+        "unit": "probability_0_1",
+        "size_unit": "contracts",
+        "bid": 0.61,
+        "ask": 0.64,
+        "bid_size": 32.0,
+        "ask_size": 18.0,
+        "reported_liquidity_usd": null
+      }
+    },
+    {
+      "id": "example:candle",
+      "market_id": "example:phoenix-sol",
+      "source": "phoenix",
+      "source_at": "2026-12-06T12:01:00Z",
+      "source_sequence": null,
+      "source_slot": null,
+      "ingested_at": "2026-12-06T12:01:00Z",
+      "availability": "actual_receipt",
+      "available_at": "2026-12-06T12:01:00Z",
+      "quality": "fresh",
+      "assessed_at": "2026-12-06T12:01:00Z",
+      "quality_reason": null,
+      "payload": {
+        "kind": "final_candle",
+        "basis": "trade",
+        "unit": "usd_per_base",
+        "start": "2026-12-06T12:00:00Z",
+        "end": "2026-12-06T12:01:00Z",
+        "open": 60.0,
+        "high": 61.4,
+        "low": 59.9,
+        "close": 61.2,
+        "quote_volume": 12000.0,
+        "volume_quality": "verified"
+      }
+    }
+  ],
+  "alerts": [
+    {
+      "id": "example:alert",
+      "as_of": "2026-12-06T12:01:00Z",
+      "anomaly": {
+        "id": "example:anomaly",
+        "market_id": "example:phoenix-sol",
+        "source": "phoenix",
+        "rule_version": "perp.v1",
+        "detected_at": "2026-12-06T12:01:00Z",
+        "direction": "bullish",
+        "interval_seconds": 60,
+        "change": 2.0,
+        "change_unit": "return_percent",
+        "z_score": 4.8,
+        "volume_multiple": 6.0,
+        "basis": "trade"
+      },
+      "linked_market_id": "example:sol-60-70",
+      "relationship": {
+        "version_id": "example:edge-v1",
+        "known_at": "2026-12-05T12:00:00Z",
+        "effective_from": "2026-12-05T12:00:00Z",
+        "effective_until": "2026-12-09T17:00:00Z",
+        "id": "example:sol-range",
+        "market_a": "example:phoenix-sol",
+        "market_b": "example:sol-60-70",
+        "relevance": "underlying_exposure",
+        "rationale": "Both reference SOL. The contract settles on Binance spot."
+      },
+      "rules": {
+        "version_id": "example:rule-1",
+        "known_at": "2026-12-05T12:00:00Z",
+        "effective_from": "2026-12-05T12:00:00Z",
+        "effective_until": "2026-12-09T17:00:00Z",
+        "text": "Synthetic bracket. YES when the Binance SOL/USDT one-minute close at noon ET falls in [60,70).",
+        "source_url": null,
+        "settlement_venue": "Binance spot",
+        "settlement_instrument": "SOLUSDT",
+        "settlement_at": "2026-12-09T17:00:00Z",
+        "lower_inclusive": 60.0,
+        "upper_exclusive": 70.0,
+        "boundary_unit": "usdt_per_base"
+      },
+      "uncertainty": [
+        "The bracket settles later on Binance spot. The current quote does not establish a trading edge."
+      ],
+      "evidence": [
+        {
+          "label": "Final Phoenix candle",
+          "detail": "2% close-to-close rise on 6× prior median quote volume.",
+          "available_at": "2026-12-06T12:01:00Z",
+          "observation": {
+            "id": "example:candle",
+            "market_id": "example:phoenix-sol",
+            "source": "phoenix",
+            "source_at": "2026-12-06T12:01:00Z",
+            "source_sequence": null,
+            "source_slot": null,
+            "ingested_at": "2026-12-06T12:01:00Z",
+            "availability": "actual_receipt",
+            "available_at": "2026-12-06T12:01:00Z",
+            "quality": "fresh",
+            "assessed_at": "2026-12-06T12:01:00Z",
+            "quality_reason": null,
+            "payload": {
+              "kind": "final_candle",
+              "basis": "trade",
+              "unit": "usd_per_base",
+              "start": "2026-12-06T12:00:00Z",
+              "end": "2026-12-06T12:01:00Z",
+              "open": 60.0,
+              "high": 61.4,
+              "low": 59.9,
+              "close": 61.2,
+              "quote_volume": 12000.0,
+              "volume_quality": "verified"
+            }
+          }
+        },
+        {
+          "label": "YES touch",
+          "detail": "61¢ bid, 64¢ ask. Depth at the touch is 32 and 18 contracts.",
+          "available_at": "2026-12-06T12:00:55Z",
+          "observation": {
+            "id": "example:quote",
+            "market_id": "example:sol-60-70",
+            "source": "polymarket",
+            "source_at": "2026-12-06T12:00:55Z",
+            "source_sequence": null,
+            "source_slot": null,
+            "ingested_at": "2026-12-06T12:00:55Z",
+            "availability": "actual_receipt",
+            "available_at": "2026-12-06T12:00:55Z",
+            "quality": "fresh",
+            "assessed_at": "2026-12-06T12:00:55Z",
+            "quality_reason": null,
+            "payload": {
+              "kind": "orderbook_quote",
+              "unit": "probability_0_1",
+              "size_unit": "contracts",
+              "bid": 0.61,
+              "ask": 0.64,
+              "bid_size": 32.0,
+              "ask_size": 18.0,
+              "reported_liquidity_usd": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "session": {
+    "case_id": "synthetic-sol",
+    "revision": "fixture-v1",
+    "start_at": "2026-12-06T12:00:00Z",
+    "step_seconds": 60,
+    "last_step": 1,
+    "synthetic": true
+  },
+  "replay_markets": [
+    {
+      "known_at": "2026-12-06T12:00:00Z",
+      "market": {
+        "id": "example:phoenix-sol",
+        "name": "Synthetic SOL perpetual",
+        "kind": "perpetual",
+        "asset": "SOL",
+        "status": "open",
+        "expires_at": null,
+        "listings": [
+          {
+            "source": "phoenix",
+            "instrument_id": "SOL",
+            "yes_token_id": null,
+            "url": "https://www.phoenix.trade/markets/SOL"
+          }
+        ],
+        "rules": null
+      }
+    },
+    {
+      "known_at": "2026-12-06T12:00:00Z",
+      "market": {
+        "id": "example:sol-60-70",
+        "name": "Synthetic SOL 60–70 YES",
+        "kind": "prediction",
+        "asset": "SOL",
+        "status": "open",
+        "expires_at": "2026-12-09T17:00:00Z",
+        "listings": [
+          {
+            "source": "jupiter",
+            "instrument_id": "example-market",
+            "yes_token_id": null,
+            "url": "https://jup.ag/prediction/POLY-1496066"
+          },
+          {
+            "source": "polymarket",
+            "instrument_id": "example-condition",
+            "yes_token_id": "example-yes",
+            "url": "https://polymarket.com/event/solana-price-on-december-9-2026"
+          }
+        ],
+        "rules": {
+          "version_id": "example:rule-1",
+          "known_at": "2026-12-05T12:00:00Z",
+          "effective_from": "2026-12-05T12:00:00Z",
+          "effective_until": "2026-12-09T17:00:00Z",
+          "text": "Synthetic bracket. YES when the Binance SOL/USDT one-minute close at noon ET falls in [60,70).",
+          "source_url": null,
+          "settlement_venue": "Binance spot",
+          "settlement_instrument": "SOLUSDT",
+          "settlement_at": "2026-12-09T17:00:00Z",
+          "lower_inclusive": 60.0,
+          "upper_exclusive": 70.0,
+          "boundary_unit": "usdt_per_base"
+        }
+      }
+    }
+  ],
+  "replay_observations": [
+    {
+      "id": "example:history",
+      "market_id": "example:sol-60-70",
+      "source": "polymarket",
+      "source_at": "2026-12-06T12:00:00Z",
+      "source_sequence": null,
+      "source_slot": null,
+      "ingested_at": "2026-12-07T08:00:00Z",
+      "availability": "assumed_historical",
+      "available_at": "2026-12-06T12:00:00Z",
+      "quality": "fresh",
+      "assessed_at": "2026-12-06T12:00:00Z",
+      "quality_reason": null,
+      "payload": {
+        "kind": "price_point",
+        "basis": "historical_probability_sample",
+        "unit": "probability_0_1",
+        "value": 0.6
+      }
+    },
+    {
+      "id": "example:quote",
+      "market_id": "example:sol-60-70",
+      "source": "polymarket",
+      "source_at": "2026-12-06T12:00:55Z",
+      "source_sequence": null,
+      "source_slot": null,
+      "ingested_at": "2026-12-06T12:00:55Z",
+      "availability": "actual_receipt",
+      "available_at": "2026-12-06T12:00:55Z",
+      "quality": "fresh",
+      "assessed_at": "2026-12-06T12:00:55Z",
+      "quality_reason": null,
+      "payload": {
+        "kind": "orderbook_quote",
+        "unit": "probability_0_1",
+        "size_unit": "contracts",
+        "bid": 0.61,
+        "ask": 0.64,
+        "bid_size": 32.0,
+        "ask_size": 18.0,
+        "reported_liquidity_usd": null
+      }
+    },
+    {
+      "id": "example:candle",
+      "market_id": "example:phoenix-sol",
+      "source": "phoenix",
+      "source_at": "2026-12-06T12:01:00Z",
+      "source_sequence": null,
+      "source_slot": null,
+      "ingested_at": "2026-12-06T12:01:00Z",
+      "availability": "actual_receipt",
+      "available_at": "2026-12-06T12:01:00Z",
+      "quality": "fresh",
+      "assessed_at": "2026-12-06T12:01:00Z",
+      "quality_reason": null,
+      "payload": {
+        "kind": "final_candle",
+        "basis": "trade",
+        "unit": "usd_per_base",
+        "start": "2026-12-06T12:00:00Z",
+        "end": "2026-12-06T12:01:00Z",
+        "open": 60.0,
+        "high": 61.4,
+        "low": 59.9,
+        "close": 61.2,
+        "quote_volume": 12000.0,
+        "volume_quality": "verified"
+      }
+    }
+  ],
+  "replay_alerts": [
+    {
+      "id": "example:alert",
+      "as_of": "2026-12-06T12:01:00Z",
+      "anomaly": {
+        "id": "example:anomaly",
+        "market_id": "example:phoenix-sol",
+        "source": "phoenix",
+        "rule_version": "perp.v1",
+        "detected_at": "2026-12-06T12:01:00Z",
+        "direction": "bullish",
+        "interval_seconds": 60,
+        "change": 2.0,
+        "change_unit": "return_percent",
+        "z_score": 4.8,
+        "volume_multiple": 6.0,
+        "basis": "trade"
+      },
+      "linked_market_id": "example:sol-60-70",
+      "relationship": {
+        "version_id": "example:edge-v1",
+        "known_at": "2026-12-05T12:00:00Z",
+        "effective_from": "2026-12-05T12:00:00Z",
+        "effective_until": "2026-12-09T17:00:00Z",
+        "id": "example:sol-range",
+        "market_a": "example:phoenix-sol",
+        "market_b": "example:sol-60-70",
+        "relevance": "underlying_exposure",
+        "rationale": "Both reference SOL. The contract settles on Binance spot."
+      },
+      "rules": {
+        "version_id": "example:rule-1",
+        "known_at": "2026-12-05T12:00:00Z",
+        "effective_from": "2026-12-05T12:00:00Z",
+        "effective_until": "2026-12-09T17:00:00Z",
+        "text": "Synthetic bracket. YES when the Binance SOL/USDT one-minute close at noon ET falls in [60,70).",
+        "source_url": null,
+        "settlement_venue": "Binance spot",
+        "settlement_instrument": "SOLUSDT",
+        "settlement_at": "2026-12-09T17:00:00Z",
+        "lower_inclusive": 60.0,
+        "upper_exclusive": 70.0,
+        "boundary_unit": "usdt_per_base"
+      },
+      "uncertainty": [
+        "The bracket settles later on Binance spot. The current quote does not establish a trading edge."
+      ],
+      "evidence": [
+        {
+          "label": "Final Phoenix candle",
+          "detail": "2% close-to-close rise on 6× prior median quote volume.",
+          "available_at": "2026-12-06T12:01:00Z",
+          "observation": {
+            "id": "example:candle",
+            "market_id": "example:phoenix-sol",
+            "source": "phoenix",
+            "source_at": "2026-12-06T12:01:00Z",
+            "source_sequence": null,
+            "source_slot": null,
+            "ingested_at": "2026-12-06T12:01:00Z",
+            "availability": "actual_receipt",
+            "available_at": "2026-12-06T12:01:00Z",
+            "quality": "fresh",
+            "assessed_at": "2026-12-06T12:01:00Z",
+            "quality_reason": null,
+            "payload": {
+              "kind": "final_candle",
+              "basis": "trade",
+              "unit": "usd_per_base",
+              "start": "2026-12-06T12:00:00Z",
+              "end": "2026-12-06T12:01:00Z",
+              "open": 60.0,
+              "high": 61.4,
+              "low": 59.9,
+              "close": 61.2,
+              "quote_volume": 12000.0,
+              "volume_quality": "verified"
+            }
+          }
+        },
+        {
+          "label": "YES touch",
+          "detail": "61¢ bid, 64¢ ask. Depth at the touch is 32 and 18 contracts.",
+          "available_at": "2026-12-06T12:00:55Z",
+          "observation": {
+            "id": "example:quote",
+            "market_id": "example:sol-60-70",
+            "source": "polymarket",
+            "source_at": "2026-12-06T12:00:55Z",
+            "source_sequence": null,
+            "source_slot": null,
+            "ingested_at": "2026-12-06T12:00:55Z",
+            "availability": "actual_receipt",
+            "available_at": "2026-12-06T12:00:55Z",
+            "quality": "fresh",
+            "assessed_at": "2026-12-06T12:00:55Z",
+            "quality_reason": null,
+            "payload": {
+              "kind": "orderbook_quote",
+              "unit": "probability_0_1",
+              "size_unit": "contracts",
+              "bid": 0.61,
+              "ask": 0.64,
+              "bid_size": 32.0,
+              "ask_size": 18.0,
+              "reported_liquidity_usd": null
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

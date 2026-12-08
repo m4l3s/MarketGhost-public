@@ -1,0 +1,18 @@
+watchlist_limit = 16
+prediction_watchlist_limit = 2
+
+[perp]
+version = "perp.v1"
+lookback_bars = { "1m" = 60, "5m" = 12, "15m" = 16 }
+min_abs_z = 4.0
+sigma_floor = 0.0001
+min_volume_multiple = 5.0
+
+[prediction]
+version = "prediction.v1"
+horizon_seconds = 300
+min_change_pp = 5.0
+max_age_seconds = 30
+max_spread_cents = 8.0
+min_touch_contracts = 5.0
+cooldown_seconds = 300
