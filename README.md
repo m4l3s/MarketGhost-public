@@ -31,29 +31,33 @@ MarketGhost brings that workflow into a read-only cross-market intelligence term
 
 ## Product demo
 
-The final YouTube pitch is being revised. The [offline demo](#install-and-run-the-offline-demo) is available now.
+Explore MarketGhost locally using the included offline demo. See the [Quick Start](#install-and-run-the-offline-demo) instructions below.
 
 ### Product screenshots
 
-All three workspaces below show **synthetic demonstration data**. Prices, observations, rules, and alerts are fictional.
+These manual application captures show live provider data and historical replay. The included offline demo uses synthetic fixtures, including a fictional two-frame SOL walkthrough that you can play, pause, step through, or rewind. Its replay clock controls when observations and alerts appear.
+
+**Publication issue.** Provider public-display permission for these captures remains unverified, and the provider-derived images are already present in Git history.
 
 #### Radar
 
-Radar groups findings by originating anomaly. Follow the example from the SOL perpetual to a related prediction bracket and inspect the evidence and uncertainty.
+Radar groups findings by originating anomaly. This live overview shows a drop in a SOL prediction market’s YES midpoint, the linked Phoenix SOL perpetual, and source health.
 
-![Synthetic Radar showing a SOL perpetual anomaly, its linked prediction bracket, and supporting evidence](assets/screenshots/radar.png)
+![Live Radar overview with a selected SOL prediction-market anomaly, its linked Phoenix SOL perpetual, and provider health indicators](assets/screenshots/radar.png)
 
 #### Markets
 
 Browse venue listings, settlement rules, relationship rationale, and the latest available observations. In live mode, Phoenix trade-candle history covers the intervals the local service has collected.
 
-![Synthetic Markets showing a SOL perpetual, its trade candle, and the related prediction bracket](assets/screenshots/markets.png)
+This live capture shows the Phoenix BTC perpetual profile with a trade-candle price chart, bid and ask, spread and depth, and thematically related prediction contracts.
+
+![Phoenix BTC perpetual profile with a price history chart, order-book metrics, and related Satoshi and Fed prediction contracts](assets/screenshots/markets.png)
 
 #### Replay
 
-Play, pause, step forward, or rewind the public two-frame SOL walkthrough. The replay clock controls when each observation and alert appears.
+This historical BTC/Satoshi case uses a hypothetical watchlist configured for replay. It shows BTC perpetual prices, historical samples of the Satoshi contract’s YES probability, and anomaly evidence available at the selected replay time.
 
-![Synthetic Replay showing the SOL walkthrough timeline, released observations, and the linked alert](assets/screenshots/replay.png)
+![Historical BTC/Satoshi replay with a hypothetical watchlist, side-by-side price and probability charts, and evidence for a selected BTC anomaly](assets/screenshots/replay.png)
 
 ## Solana integration
 
